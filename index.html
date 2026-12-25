@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>CTRL + THINK in 3 minutes</title>
+<meta name="claude:search" content="A three-minute interactive lesson for college and university students on learning with AI without handing over the thinking. You find the value in a task you have now, compare what AI does to that value when it does the work and when it helps, try a short memory test, catch a confident but wrong AI answer, watch two short captioned animations, and build a four-step personal plan: Pause, Try, Ask, Prove. The plan then works as a study tool with a timer and ready-to-copy prompts. Illustrated in navy, peach and orange.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1d2f47;--peach:#fadab3;--paper:#fffdf7;--blue:#64b0ea;--org:#ef8648;--rust:#a8461a;--ink:#1f2126;--bg:var(--navy);--fg:#fff}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:var(--navy)}
+body{margin:0;background:var(--bg);color:var(--fg);font:500 17px/1.5 Figtree,system-ui,sans-serif;transition:background .5s;min-height:100svh;display:flex;flex-direction:column;overflow-x:clip}
+body[data-c=peach]{--bg:var(--peach);--fg:var(--ink)}body[data-c=paper]{--bg:var(--paper);--fg:var(--ink)}body[data-c=blue]{--bg:var(--blue);--fg:var(--ink)}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance;outline:0}h1{font-size:clamp(34px,5.6vw,52px)}h2{font-size:clamp(28px,4.6vw,42px)}
+p{margin:0 0 16px;max-width:60ch}.hand{font-family:Kalam,cursive;font-weight:700}.sm{font-size:15px}
+button,input{font:inherit;color:inherit}
+.b{min-height:52px;padding:12px 26px;border:0;border-radius:14px;background:var(--org);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 5px 0 #a9501f}
+.b:active{transform:translateY(4px);box-shadow:0 1px 0 #a9501f}.b:disabled{opacity:.4;cursor:default}
+.q{min-height:48px;padding:10px 18px;border:2px solid currentColor;border-radius:14px;background:none;font-weight:700;cursor:pointer}
+.ln{min-height:44px;padding:8px 4px;border:0;background:none;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);min-height:78px}header svg{width:150px;height:62px;flex:none}header span{font-weight:600;font-size:15px}
+main{flex:1;display:flex}section{width:100%;max-width:792px;margin:0 auto;padding:12px 16px 48px;align-self:center;animation:in .4s ease both}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.embed,.embed body{min-height:0}.embed main{display:block}.embed #start>i{min-height:560px}@media(max-width:700px){.embed #start{grid-template-rows:280px auto}.embed #start>i{min-height:0}}
+</style></head><body>
+<header id="top" hidden><svg viewBox="-190 -105 400 185" id="mind" role="img" aria-label="Progress"></svg><span id="left"></span></header>
+<main>
+
+<style>
+#start{max-width:none;padding:0;align-self:stretch;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--navy)}
+#start>div{padding:40px 24px 40px max(6vw,20px);align-self:center;max-width:620px;justify-self:end}
+#start>i{background:url(night.webp) 90% 40%/cover;min-height:44svh;-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%)}
+.keys{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(20px,3vw,28px);margin-bottom:28px}.keys b{background:#fff;color:var(--ink);padding:12px 20px;border-radius:14px;box-shadow:0 7px 0 #b9c3d0}.keys b+b,.keys .t{background:var(--org);box-shadow:0 7px 0 #a9501f}
+@media(max-width:700px){#start{grid-template-columns:minmax(0,1fr);grid-template-rows:40svh auto}#start>i{order:-1;min-height:0;-webkit-mask:none;mask:none;background-position:88% 60%}#start>div{padding:26px 20px 40px;justify-self:start}}
+</style>
+<section id="start"><div>
+<h1 tabindex="-1" class="keys" aria-label="Control plus Think"><b>CTRL</b>+<b class="t">THINK</b></h1>
+<p style="font-size:21px;line-height:1.4">It’s late, the assignment is hard, and AI could finish it in seconds.</p>
+<p>Take three minutes to see what you’d be giving away. You’ll leave with your own plan for using AI and keeping the thinking.</p>
+<div class="row"><button class="b" id="go">Start</button><button class="q" id="open" hidden>Open my plan</button></div>
+<p class="sm" style="margin:22px 0 0;opacity:.85">Two short videos have sound and captions. <span id="priv">Your answers stay in this browser.</span></p>
+</div><i role="img" aria-label="Illustration: a tired student at her laptop at 11:15 at night"></i></section>
+
+<style>
+.pair{background:#fff;color:var(--ink);border-radius:22px;padding:clamp(20px,4vw,34px);box-shadow:0 14px 34px rgba(70,40,10,.16);margin-bottom:22px}
+.pair .w{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;font-size:clamp(32px,7vw,54px);font-weight:800;line-height:1.2}.pair .w i{font-style:normal;letter-spacing:.12em}.pair .w .you{color:var(--rust);font-family:Kalam,cursive}
+.tag{display:inline-block;padding:4px 14px;border-radius:99px;font-weight:700;font-size:15px;background:#d6e9f9;margin-bottom:12px}.tag.y{background:#fbdcc4}
+input[type=text]{width:100%;min-height:54px;padding:10px 16px;border:2px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font-size:20px;font-weight:600}
+.pair form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:16px;align-items:center}.note{min-height:26px;margin:10px 0 0;font-weight:600}
+</style>
+<section id="learn" data-c="peach" data-l="About 3 minutes left"><h2 tabindex="-1">Learn six word pairs</h2>
+<p>AI fills in three of them for you. You work out the other three. Try to remember the second word each time.</p><div class="pair" id="lbox"></div><p class="sm" id="lno"></p></section>
+
+<style>
+.op{display:grid;gap:10px;margin:18px 0}.op button{min-height:52px;text-align:left;padding:12px 18px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);font-weight:600;cursor:pointer}.op button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.rep{font-family:Kalam,cursive;font-size:22px;line-height:1.4;min-height:62px;color:#ffd9b8}
+</style>
+<section id="why" data-c="navy" data-l="Under 3 minutes left"><h2 tabindex="-1">Think of the last time coursework felt hard. What made AI tempting?</h2>
+<div class="op" id="whys"></div><p class="rep" id="whyr" aria-live="polite"></p><button class="b" data-next disabled id="whyn">Next</button></section>
+
+<style>.chips{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 24px}.chips button{min-height:46px;padding:9px 16px;border-radius:99px;border:2px solid var(--ink);background:none;font-weight:600;cursor:pointer;text-align:left}.chips button[aria-pressed=true]{background:var(--ink);color:#fff}
+label{font-weight:700}label+input{margin-top:8px}.vs{display:grid;gap:12px;margin:20px 0}.vs>div{background:#fff;border-radius:20px;padding:16px 20px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 16px;align-items:center}.vs h3{margin:0;font-size:22px;line-height:1.2}.vs h3 small{display:block;font-size:15px;font-weight:600;margin-top:2px}.vs .chips{margin:0;gap:8px}.vs .chips button{min-height:44px;font-size:16px;padding:8px 14px}
+@media(max-width:600px){.vs>div{grid-template-columns:minmax(0,1fr);gap:10px}}.tg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:rgba(31,33,38,.14);border-radius:18px;padding:6px;margin:18px 0}.tg button{min-height:56px;border:0;border-radius:13px;background:none;font-weight:700;font-size:18px;cursor:pointer;padding:8px}.tg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.wh{display:grid;gap:10px}.wh div{border-radius:18px;padding:15px 20px;border:3px solid #fff;background:#fff;transition:background .4s}.wh.does div{background:none;border:3px dashed rgba(31,33,38,.55)}.wh b{display:block;font-size:16px}.wh p{margin:2px 0 0;font-size:19px;line-height:1.35;max-width:none}.st{margin:14px 0 0;font-size:16px}.kp{margin-top:26px}.kp h3{font-size:20px;margin:0}.kp .chips{margin:10px 0 20px}</style>
+<section id="value" data-c="blue" data-l="About 2½ minutes left"><h2 tabindex="-1" id="vh"></h2>
+<div id="v1"><label for="task">Name one task you have right now</label><input type="text" id="task" maxlength="60" autocomplete="off" placeholder="a lab report, a reading, a draft">
+<p style="margin:20px 0 0">Tap whatever is true for you.</p><div class="vs" id="vs"></div>
+<label for="own">Or in your own words: this matters to me because</label><input type="text" id="own" maxlength="110" autocomplete="off"><div style="height:22px"></div><button class="b" id="valn" disabled>Next</button></div>
+<div id="v2" hidden><p id="vi"></p><div class="tg" id="tg"></div><div aria-live="polite"><div class="wh" id="wh"></div><p class="st" id="st"></p></div>
+<div class="kp" id="kp" hidden><h3>So which part will you keep for yourself?</h3><div class="chips" id="ks"></div><h3>And what can AI help with?</h3><div class="chips" id="hs"></div><button class="b" data-next id="vn2" disabled>Next</button></div></div></section>
+
+<section id="test" data-c="peach" data-l="About 2 minutes left"><h2 tabindex="-1">What was the second word?</h2><div class="pair" id="tbox"></div><p class="sm" id="tno"></p></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}.res div{border-radius:20px;padding:20px;background:#dcebf8}.res div+div{background:#fbdcc4}.res b{display:block;font-size:44px;line-height:1.1;font-weight:800}.res small{font-size:15px}.res ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.res li{padding:3px 12px;border-radius:99px;font-weight:700;font-size:15px;background:var(--ink);color:#fff}.res li.n{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px rgba(31,33,38,.45);font-weight:500}
+video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#1d2f47;margin:0 0 20px}
+</style>
+<section id="result" data-c="paper" data-l="About 1½ minutes left"><h2 tabindex="-1" id="rh"></h2><div class="res" id="rr"></div><p id="rt"></p>
+<p><strong>Watch what was going on in your brain</strong> (28 seconds)</p><video id="va" src="clip_a.mp4" poster="poster_a.jpg" controls playsinline preload="metadata"></video><button class="b" data-next>Next</button></section>
+
+<style>
+.op.three{grid-template-columns:repeat(3,minmax(0,1fr))}.op.two{grid-template-columns:repeat(2,minmax(0,1fr))}.op.three button,.op.two button{text-align:center;padding:12px 8px}
+.ai{background:#fff;color:var(--ink);border-radius:22px;padding:20px 22px;margin:0 0 18px}.ai small{display:block;font-weight:700;margin-bottom:8px;font-size:15px}.ai p{margin:0;max-width:none;font-size:19px}.ai mark{background:none;color:inherit}.ai.x mark{background:#fbcfae;border-radius:6px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.three3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.three3 div{border:2px solid rgba(255,255,255,.4);border-radius:18px;padding:16px;font-size:16px;line-height:1.4}.three3 b{display:block;font-family:Kalam,cursive;font-size:23px;line-height:1.2;color:#ffd9b8;margin-bottom:6px}
+@media(max-width:600px){.three3{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="check" data-c="navy" data-l="About 1 minute left"><h2 tabindex="-1" id="ch">Your idea first</h2>
+<div id="c1"><p style="font-size:20px">Do people learn more when teaching matches their learning style, such as visual or auditory?</p><div class="op three" id="cs"></div>
+<label for="bec">Because (a few words)</label><input type="text" id="bec" maxlength="120" autocomplete="off"><div style="height:20px"></div><button class="b" id="cgo" disabled>See an AI answer</button></div>
+<div id="c2" hidden><div class="ai" id="ai"><small>Sample AI answer, written for this lesson</small><p>Yes. People learn more when teaching matches their learning style. Visual learners do better with diagrams, and auditory learners do better with lectures. <mark>This is well supported by research (Pashler et al., 2008).</mark></p></div>
+<div id="c3"><p style="font-size:20px">Would you put this in your paper?</p><div class="op two" id="cu"></div></div></div>
+<div id="c4" hidden aria-live="polite"><p><span id="cg"></span>Pashler and colleagues reviewed the research and found no good evidence for matching teaching to learning styles. AI can sound sure, cite a real source, and still be wrong. You only catch it if you have your own idea and check.</p>
+<p id="cb" style="font-weight:700"></p>
+<div class="three3"><div><b>Your idea</b>What do you think, before you ask?</div><div><b>Your support</b>What evidence or example backs it up?</div><div><b>Your check</b>Did you open the source yourself?</div></div>
+<button class="b" data-next>Make my plan</button></div></section>
+
+<style>
+.pl{display:grid;gap:12px;margin:18px 0 24px}.pl>div{background:#fff;border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:86px minmax(0,1fr);gap:6px 18px;align-items:start}.pl kbd{font:800 18px Figtree,sans-serif;background:var(--ink);color:#fff;border-radius:11px;padding:9px 0;text-align:center;box-shadow:0 4px 0 #8b8d94}.pl>div:nth-child(n+3) kbd{background:var(--org);color:var(--ink);box-shadow:0 4px 0 #a9501f}.pl p{margin:6px 0 0}.pl .chips{margin:10px 0 2px;gap:8px}.pl .chips button{min-height:44px;font-size:16px}
+@media(max-width:520px){.pl>div{grid-template-columns:minmax(0,1fr)}.pl kbd{justify-self:start;padding:7px 18px}}
+</style>
+<section id="plan" data-c="peach" data-l="Last step"><h2 tabindex="-1">Build your plan</h2>
+<p>Control the urge first: <strong>Pause</strong> and <strong>Try</strong>. Then think with AI: <strong>Ask</strong> and <strong>Prove</strong>. Nora shows how in 18 seconds.</p>
+<video id="vb" src="clip_b2.mp4" poster="poster_b2.jpg" controls playsinline preload="metadata"></video><div class="pl" id="pl"></div><button class="b" id="save">Save my plan</button></section>
+
+<style>
+#done{max-width:1080px}#done .g{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end}#done img{width:100%;max-width:340px;justify-self:center;display:block}
+.card{background:#fff;border-radius:24px;padding:clamp(20px,3.4vw,34px);box-shadow:0 16px 40px rgba(70,40,10,.18);margin:0 0 22px}.card p{font-size:18px;margin:0 0 14px;padding-left:4.6em;position:relative;max-width:none}.card p:last-child{margin:0}.card p b{position:absolute;left:0;font-family:Kalam,cursive;font-size:22px;line-height:1.25;color:var(--rust)}
+@media(max-width:700px){#done .g{grid-template-columns:minmax(0,1fr)}#done img{max-width:200px;order:-1}}
+</style>
+<section id="done" data-c="peach"><div class="g"><div><h2 tabindex="-1">Your plan for the next hard assignment</h2><div class="card" id="card"></div>
+<div class="row"><button class="b" id="use">Use it now</button><button class="q" id="copy">Copy my plan</button><button class="ln" id="again">Start over</button></div><p class="sm" id="keepme" style="margin-top:18px">Keep this page bookmarked. In this browser, your plan will be waiting.</p></div><img src="day.webp" alt="Illustration: the same student smiling, with a full network of connected ideas above her head"></div></section>
+
+<style>#tm{font-size:clamp(72px,18vw,132px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;margin:10px 0 22px}.pr{background:#fff;color:var(--ink);border-radius:18px;padding:20px;font-weight:600;margin:0 0 18px;white-space:pre-line;max-width:none}</style>
+<section id="live" data-c="navy"><div id="lv"></div></section>
+</main>
+
+<style>
+footer{background:#fff;color:var(--ink);padding:6px max(5vw,16px)}footer>details{max-width:1048px;margin:auto}summary{padding:14px 0;font-weight:700;cursor:pointer;min-height:44px}footer h3{margin:22px 0 8px;font-size:19px}footer table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid #d9dce2}footer li{margin-bottom:7px;font-size:15px}footer p{font-size:16px}
+@media(max-width:600px){thead{display:none}tr{display:block;padding:10px 0;border-top:1px solid #d9dce2}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:700}}
+</style>
+<footer id="ft"><details><summary>For instructors and researchers</summary>
+<p>Designed for postsecondary students. This version has not been tested yet. The timings are design targets, and each session records how long every step took so you can check them.</p>
+<h3>What each step is for</h3><table><thead><tr><th>Step</th><th>Theory</th><th>What it should shift</th></tr></thead><tbody id="th"></tbody></table>
+<h3>How the memory test works</h3><p>Six cue and target pairs. For each student, three are randomly given complete and three have missing letters to fill in, in random order. The two questions in between act as a short delay. Recall is typed, and one wrong letter is accepted. With three words per side, one student’s result is noisy, so the feedback changes with the outcome and never claims proof.</p>
+<h3>Session data</h3><p>Nothing is sent anywhere. The button copies this session’s answers, recall and step times, so students can paste them into a survey. Everything they typed is included.</p><button class="q" id="data">Copy session data</button><span id="dm" role="status" style="margin-left:12px"></span>
+<h3>Sources</h3><ul id="src"></ul></details></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const W=[['lake','swan','_w_n'],['winter','scarf','sc__f'],['garden','snail','sn__l'],['school','ruler','r_l_r'],['market','lemon','l_m_n'],['beach','crab','c__b']];
+const WHY=[['hard','It felt too hard for me','it feels too hard','Too hard for now. Skill at this grows with the practice you do yourself.'],
+['time','I didn’t have time','I’m short on time','Ten minutes of trying is a small cost next to handing in work you can’t explain.'],
+['stress','I was stressed or tired','I’m stressed or tired','That feeling is real, and it passes. Make the first step tiny.'],
+['point','I didn’t see the point','I don’t see the point','Fair. The next question is about finding one that’s real for you.'],
+['peers','Everyone else was using it','it seems like everyone uses AI','What they hand in doesn’t change what you’ll know.']];
+const VAL=[['use','Useful','Where will I use this?','I’ll use it for',['a later course','my career','decisions in my own life']],
+['cur','Interesting','What could I get curious about?','I’m curious about',['how it works','why people disagree on it','how it connects to other things']],
+['who','Me','Who is it helping me become?','It’s helping me become',['someone who can solve hard problems','a professional people trust','a person with ideas of my own']]];
+const ASK=[['hint','one small hint','Give me one small hint. Don’t give me the answer.'],['question','a question that helps me think','Ask me one question at a time that helps me work it out. Don’t give me the answer.'],['check','where my attempt goes wrong','Tell me where my thinking goes wrong, but don’t fix it for me.'],['argue','the best argument against my idea','Give me the strongest argument against my idea, so I can answer it myself.']];
+const PRV=[['source','with a source I opened myself'],['example','with an example of my own'],['explain','by explaining from memory why it’s true']];
+const LOSS={'a later course':'a later course needs it','my career':'your job needs it','decisions in my own life':'a real decision needs it'};
+const KEEP=['the main idea','the reasoning','the first draft','working out the solution'],AID=['asking me questions','feedback on my attempt','explaining a term I don’t know','formatting and grammar'];
+const EFF={use:[x=>`The task is done, but the skill isn’t there when ${LOSS[x]}.`,x=>`You practice and get feedback, so the skill is yours when ${LOSS[x]}.`],
+cur:[x=>`You get an answer and skip the part where you find out ${x}.`,x=>`You still find out ${x}, and AI can hand you the next thing to wonder about.`],
+who:[x=>`AI did the part that ${x.replace('someone who can solve','someone who solves')} would do.`,x=>`You do the hard thinking and AI pushes back. That’s practice at being ${x}.`]};
+const pick=(l,k)=>l.find(a=>a[0]==k)||l[0];
+const SEQ=['start','learn','why','value','test','result','check','plan','done'];
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>{const k=shuf(['ai','ai','ai','me','me','me']);return{step:'start',i:0,j:0,items:shuf([0,1,2,3,4,5]).map((w,n)=>({w,k:k[n],s:0,help:0,ok:null,said:''})),order:shuf([0,1,2,3,4,5]),why:'',v:0,mode:'',flips:0,keep:'',aid:'',task:'',use:'',cur:'',who:'',own:'',c:0,idea:'',because:'',trust:'',min:10,ask:'question',prove:'source',times:{},lv:0}};
+let S=fresh(),t0=Date.now(),w0=Date.now(),tick=0,end=0,rem=0;
+/* Survey mode: open with #qualtrics inside a Qualtrics survey. Sends results to the survey page and stores nothing in the browser. */
+const Q=location.hash=='#qualtrics'&&window.parent!==window;let home='';
+if(Q){document.documentElement.classList.add('embed');try{const o=new URL(document.referrer);if(/(^|\.)qualtrics\.com$/.test(o.hostname)||/^(localhost|127\.0\.0\.1)$/.test(o.hostname))home=o.origin}catch(e){}
+ $('priv').textContent='Your answers are saved with your survey responses.';$('keepme').textContent='Your plan is saved with your survey responses. Copy it now if you want to keep it, then use the survey’s Next button to go on.';$('use').hidden=$('again').hidden=true;$('copy').className='b'}
+const tell=(event,data)=>{if(Q&&home)window.parent.postMessage({source:'ctrl-think',event,data},home)};
+const store=v=>{if(Q)return null;try{if(v)localStorage.setItem('ct3',JSON.stringify(v));else return JSON.parse(localStorage.getItem('ct3'))}catch(e){return null}};
+const why=()=>WHY.find(w=>w[0]==S.why)||WHY[0],tidy=t=>t.trim().replace(/[.\s]+$/,''),worth=()=>tidy(S.own)?[`It matters to me because ${tidy(S.own)}.`]:VAL.filter(v=>S[v[0]]).map(v=>`${v[3]} ${S[v[0]]}.`);
+/* progress network */
+const R=[[-150,20,26],[-92,-52,34],[-20,-8,30],[-66,52,22],[62,-58,36],[84,36,28],[160,-10,38]],L=[[0,1],[0,3],[1,2],[3,2],[2,4],[2,5],[4,6],[5,6]],COL=['#64b0ea','#ef8648','#f2b63c'];
+function mind(n){const dark=document.body.dataset.c=='navy'?'#fff':'#1f2126';$('mind').innerHTML=L.map(([a,b])=>n>Math.max(a,b)?`<line x1="${R[a][0]}" y1="${R[a][1]}" x2="${R[b][0]}" y2="${R[b][1]}" stroke="${dark}" stroke-width="5"/>`:'').join('')+R.map(([x,y,r],i)=>i<n?`<circle cx="${x}" cy="${y}" r="${r}" fill="${COL[i%3]}"/>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${dark}" stroke-opacity=".5" stroke-width="4" stroke-dasharray="9 9"/>`).join('');$('mind').setAttribute('aria-label',`Step ${Math.min(n+1,7)} of 7`)}
+function show(id,first){if(!first){S.times[S.step]=Math.round((S.times[S.step]||0)+(Date.now()-t0)/1000)}t0=Date.now();S.step=id;clearInterval(tick);
+ document.querySelectorAll('video').forEach(v=>v.pause());document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!=id);
+ const s=$(id),n=SEQ.indexOf(id);document.body.dataset.c=s.dataset.c||'navy';$('top').hidden=n<1||n>7;$('left').textContent=s.dataset.l||'';mind(n-1);$('ft').hidden=Q||!(id=='start'||id=='done');
+ if(DRAW[id])DRAW[id]();scrollTo(0,0);tell('step',id);if(id=='done')tell('complete',flat());if(!first&&!s.contains(document.activeElement))s.querySelector('h1,h2')?.focus({preventScroll:true})}
+const next=()=>show(SEQ[SEQ.indexOf(S.step)+1]);
+/* learn */
+function learn(){const it=S.items[S.i],[cue,word,pat]=W[it.w],b=$('lbox');b.replaceChildren();w0=Date.now();$('lno').textContent=`Pair ${S.i+1} of 6`;const me=it.k=='me';
+ b.append(el('span',me?'You work it out':'AI filled this in','tag'+(me?' y':'')));const w=el('div',null,'w');w.append(el('span',cue),el('span','–'));const tgt=el('i',me?pat:word);w.append(tgt);b.append(w);
+ const fin=()=>{it.s=Math.round((Date.now()-w0)/100)/10;S.i++;S.i<6?learn():next()};
+ if(!me){const n=el('button','Got it','b');n.style.marginTop='20px';n.onclick=fin;b.append(n);if(S.i)n.focus({preventScroll:true});return}
+ const f=el('form'),inp=el('input'),go=el('button','Enter','b'),note=el('p','','note');inp.type='text';inp.id='lin';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('aria-label',`Whole word that goes with ${cue}, pattern ${pat.replace(/_/g,'blank ')}`);inp.placeholder='Type the whole word';note.setAttribute('role','status');
+ let done=0;const chk=sub=>{if(done)return;const v=inp.value.trim().toLowerCase();if(v==word){done=1;tgt.textContent=word;tgt.className='you';note.textContent='You made that one.';inp.disabled=true;it.s=Math.round((Date.now()-w0)/100)/10;setTimeout(()=>{S.i++;S.i<6?learn():next()},900)}else if(sub&&v)note.textContent='Not that one. Keep going, or take a letter.'};
+ inp.oninput=()=>chk(0);f.onsubmit=e=>{e.preventDefault();chk(1)};f.append(inp,go);
+ const h=el('button','Give me a letter','ln');h.type='button';let p=pat;h.onclick=()=>{const q=p.indexOf('_');if(q<0)return;p=p.slice(0,q)+word[q]+p.slice(q+1);tgt.textContent=p;it.help++;if(!p.includes('_'))h.hidden=true;inp.focus()};b.append(f,note,h);inp.focus({preventScroll:true})}
+/* recall */
+const split=()=>S.keep?`So I keep ${S.keep} for myself. AI can help with ${S.aid}.`.replace('with asking me questions','by asking me questions').replace('with explaining a term I don’t know','by explaining terms I don’t know'):'';
+const near=(a,b)=>{if(a==b)return true;if(!a||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]==b[i])i++;return a.slice(i+1)==b.slice(i+1)||a.slice(i)==b.slice(i+1)||a.slice(i+1)==b.slice(i)};
+function test(){const it=S.items[S.order[S.j]],[cue,word]=W[it.w],b=$('tbox');b.replaceChildren();$('tno').textContent=`${S.j+1} of 6`;const w=el('div',null,'w');w.append(el('span',cue),el('span','–'),el('i','?'));b.append(w);
+ const f=el('form'),inp=el('input'),go=el('button','Enter','b');inp.type='text';inp.id='tin';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('aria-label',`The word that went with ${cue}`);
+ const fin=v=>{it.said=v;it.ok=near(v,word);S.j++;S.j<6?test():next()};f.onsubmit=e=>{e.preventDefault();const v=inp.value.trim().toLowerCase();if(v)fin(v)};f.append(inp,go);const k=el('button','I don’t remember','ln');k.type='button';k.style.marginTop='8px';k.onclick=()=>fin('');b.append(f,k);inp.focus({preventScroll:true})}
+function result(){const g=k=>S.items.filter(i=>i.k==k),n=k=>g(k).filter(i=>i.ok).length,sec=k=>Math.max(1,Math.round(g(k).reduce((a,i)=>a+i.s,0))),a=n('ai'),m=n('me');
+ $('rh').textContent=m>a?'You remembered more of the words you worked out':m==a?(m==3?'You remembered all six':'It came out even this time'):'This time, AI’s words stuck better';
+ $('rr').replaceChildren(...[['ai','AI filled in',a],['me','You worked out',m]].map(([k,t,c])=>{const d=el('div');d.append(el('span',t),el('b',`${c} of 3`),el('small',`${sec(k)} second${sec(k)==1?'':'s'} spent`));const u=el('ul');g(k).forEach(i=>{const l=el('li',W[i.w][1],i.ok?'':'n');l.setAttribute('aria-label',W[i.w][1]+(i.ok?', remembered':', missed'));u.append(l)});d.append(u);return d}));
+ const more=sec('me')>sec('ai')+1;
+ $('rt').textContent=(m>a?(more?'They cost you more time and effort. That’s part of why they stuck. ':'That little bit of work helped them stick. '):m==a?'Six words is a tiny test, so ties happen. ':'Six words is a tiny test, so it can go either way. ')+(m>a?'Across 86 studies, people tend to remember more of what they produce themselves.':'Across 86 studies, though, people tend to remember more of what they produce themselves.')}
+/* choice buttons */
+function opts(box,list,cur,pick){box.replaceChildren(...list.map(([k,t])=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',k===cur());b.onclick=()=>{pick(k);[...box.children].forEach((c,i)=>c.setAttribute('aria-pressed',list[i][0]===cur()))};return b}))}
+function whyd(){const u=()=>{$('whyr').textContent=S.why?why()[3]:'';$('whyn').disabled=!S.why};opts($('whys'),WHY,()=>S.why,k=>{S.why=k;u()});u()}
+function vald(){const at=S.v,t=tidy(S.task),name=t?`“${t}”`:'this task';$('vh').textContent=at?'What does AI do to that value?':'What is this week’s work worth to you?';$('v1').hidden=!!at;$('v2').hidden=!at;
+ const u=()=>{$('valn').disabled=!(S.use||S.cur||S.who||S.own.trim())};
+ $('vs').replaceChildren(...VAL.map(([k,t,q,,o])=>{const d=el('div'),h=el('h3',t);h.append(el('small',q));const c=el('div',null,'chips');opts(c,o.map(x=>[x,x]),()=>S[k],x=>{S[k]=S[k]==x?'':x;u()});d.append(h,c);return d}));
+ for(const k of['task','own']){const i=$(k);i.value=S[k];i.oninput=()=>{S[k]=i.value;u()}}u();
+ $('valn').onclick=()=>{S.v=1;vald();scrollTo(0,0);$('vh').focus({preventScroll:true})};if(!at)return;
+ $('vi').textContent=`Try both ways of using AI on ${name}, and watch what you said it’s worth.`;
+ const w=()=>{const m=S.mode=='helps'?1:0;$('wh').className='wh'+(S.mode=='does'?' does':'');
+  const c=VAL.filter(v=>S[v[0]]).map(([k,t])=>[t+': '+S[k],S.mode?EFF[k][m](S[k]):'']);if(tidy(S.own))c.push(['In your words: '+tidy(S.own),S.mode?(m?'You do the work that gets you there, and AI supports it.':'That’s still true, but the work that gets you there went to AI.'):'']);
+  $('wh').replaceChildren(...c.map(([b,p])=>{const d=el('div');d.append(el('b',b));if(p)d.append(el('p',p));return d}));
+  $('st').textContent=!S.mode?'':m?'In a Harvard physics course, undergraduates learned more with an AI tutor built to guide their thinking than in an active-learning class (Kestin et al., 2025).':'In one study, university students who researched a topic with ChatGPT found it easier, but gave weaker reasons for their conclusions (Stadler et al., 2024).';
+  if(S.mode=='helps')S.seen=1;$('kp').hidden=!S.seen};
+ opts($('tg'),[['does','AI does it for me'],['helps','AI helps me do it']],()=>S.mode,k=>{if(S.mode!=k)S.flips++;S.mode=k;w()});w();
+ const n=()=>{$('vn2').disabled=!(S.keep&&S.aid)};opts($('ks'),KEEP.map(x=>[x,x]),()=>S.keep,x=>{S.keep=x;n()});opts($('hs'),AID.map(x=>[x,x]),()=>S.aid,x=>{S.aid=x;S.ask=x==AID[1]?'check':x==AID[2]?'hint':'question';n()});n()}
+function check(){const at=S.c,by=t=>/^because\b/i.test(t)?t:'because '+t;$('ch').textContent=['Your idea first','Now AI’s turn','The source is real. It says the opposite.'][at];$('c1').hidden=at>0;$('c2').hidden=!at;$('c3').hidden=at!=1;$('c4').hidden=at<2;$('ai').className='ai'+(at==2?' x':'');
+ opts($('cs'),[['yes','Yes'],['no','No'],['unsure','Not sure']],()=>S.idea,k=>{S.idea=k;$('cgo').disabled=false});$('cgo').disabled=!S.idea;const b=$('bec');b.value=S.because;b.oninput=()=>S.because=b.value;
+ const go=n=>{S.c=n;check();scrollTo(0,0);$('ch').focus({preventScroll:true})};$('cgo').onclick=()=>go(1);b.onkeydown=e=>{if(e.key=='Enter'&&S.idea)go(1)};
+ opts($('cu'),[['use','Yes, it has a source'],['check','I’d check the source first']],()=>S.trust,k=>{S.trust=k;go(2)});
+ $('cg').textContent=S.trust=='check'?'Good call. ':'';$('cb').textContent=tidy(S.because)?`You wrote “${by(tidy(S.because))}.” What could you show someone to back that up?`:'What could you show someone to back up your own answer?'}
+function plan(){const row=(k,t,list,cur,pick)=>{const d=el('div'),r=el('div');d.append(el('kbd',k));const p=el('p');p.append(t());r.append(p);if(list){const c=el('div',null,'chips');opts(c,list,cur,v=>{pick(v);p.replaceChildren(t())});r.append(c)}d.append(r);return d};
+ $('pl').replaceChildren(row('Pause',()=>`When ${why()[2]}, I stop and ask what this task is worth to me.${tidy(S.task)?` Right now, for “${tidy(S.task)}”:`:''} ${worth().join(' ')} ${split()}`),
+ row('Try',()=>`I work on it for ${S.min} minutes before I open AI. Hard means I’m learning it.`,[5,10,15].map(m=>[m,m+' min']),()=>S.min,v=>S.min=v),
+ row('Ask',()=>`If I’m still stuck, I show AI my attempt and ask ${S.ask=='check'?'':'for '}${pick(ASK,S.ask)[1]}. Then I check what it says.`,ASK,()=>S.ask,v=>S.ask=v),
+ row('Prove',()=>`I close AI, say my own idea, and back it up ${pick(PRV,S.prove)[1]}. If I can’t, I’m not done.`,PRV,()=>S.prove,v=>S.prove=v))}
+const lines=()=>[['Pause',`When ${why()[2]}, I ask what this task is worth to me. ${worth().join(' ')} ${split()}`],['Try',`${S.min} minutes on my own before I open AI. Hard means I’m learning it.`],['Ask',`I show AI my attempt and ask ${S.ask=='check'?'':'for '}${pick(ASK,S.ask)[1]}. Then I check what it says.`],['Prove',`I close AI, say my own idea, and back it up ${pick(PRV,S.prove)[1]}.`]];
+function done(){$('card').replaceChildren(...lines().map(([k,t])=>{const p=el('p');p.append(el('b',k),t);return p}))}
+async function copy(txt,btn){const o=btn.dataset.o||(btn.dataset.o=btn.textContent);try{await navigator.clipboard.writeText(txt);btn.textContent='Copied'}catch(e){btn.textContent='Couldn’t copy. Select the text instead.'}setTimeout(()=>btn.textContent=o,2200)}
+/* the plan as a tool */
+function live(n){S.lv=n;clearInterval(tick);const v=$('lv');v.replaceChildren();const h=t=>{const e=el('h2',t);e.tabIndex=-1;v.append(e);setTimeout(()=>e.focus({preventScroll:true}))},p=t=>v.append(el('p',t)),r=(...b)=>{const d=el('div',null,'row');b.forEach(([t,c,f])=>{const x=el('button',t,c);x.onclick=()=>f(x);d.append(x)});v.append(d)},back=['Back to my plan','ln',()=>show('done')];
+ if(n==0){h('Pause. What is this task worth to you?');p('Will you use it? Is there something in it to get curious about? Is it helping you become who you want to be?');if(worth().length)p(`Last time you said: ${worth().join(' ')} ${split()}`);p('If it matters to you, that’s the part to keep away from AI.');r(['It’s worth learning','b',()=>live(1)],['No, it’s busywork','q',()=>live(5)],back)}
+ if(n==5){h('Then let AI save you the time');p('Handing over work that isn’t teaching you anything is a good use of AI. Check that your course allows it, and check what AI gives you.');r(['Back to my plan','b',()=>show('done')],['Actually, it’s worth learning','q',()=>live(1)])}
+ if(n==1){h('Try it on your own');p('Write anything down, even a wrong first step. You’ll need it for the next part.');const c=el('div','','');c.id='tm';c.setAttribute('role','timer');v.append(c);rem=S.min*60;let on=0;const pt=()=>{c.textContent=`${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`};pt();
+  r(['Start the timer','b',b=>{on=!on;b.textContent=on?'Pause the timer':'Keep going';clearInterval(tick);if(on){end=Date.now()+rem*1000;tick=setInterval(()=>{rem=Math.max(0,Math.round((end-Date.now())/1000));pt();if(!rem){clearInterval(tick);b.hidden=true;c.textContent='Time'}},250)}}],['I’m still stuck','q',()=>live(2)],['I solved it','q',()=>live(3)],back)}
+ if(n==2){const t=`I’m working on this: [paste the question]\nHere is my attempt: [paste what you wrote]\n${S.keep?`I want to do ${S.keep} myself, so leave that to me. `.replace('do working out the solution','work out the solution').replace('do the main idea','come up with the main idea').replace('do the first draft','write the first draft'):''}${pick(ASK,S.ask)[2]}`;h('Ask AI to help you think');p('Paste this into your chatbot and fill in the two gaps. Treat the reply as a claim, and check it before you use it.');v.append(el('p',t,'pr'));r(['Copy the prompt','b',b=>copy(t,b)],['I’ve got it now','q',()=>live(3)],back)}
+ if(n==3){h('Prove it to yourself');p(`Close AI. Say your own idea, then back it up ${pick(PRV,S.prove)[1]}.`);r(['I did it','b',()=>live(4)],['Not yet, ask AI again','q',()=>live(2)],back)}
+ if(n==4){h('That one is yours now');p('Come back to it in a day or two and see what you still remember.');r(['Back to my plan','b',()=>show('done')])}}
+const flat=()=>{const g=k=>S.items.filter(i=>i.k==k),n=k=>g(k).filter(i=>i.ok).length,sec=k=>Math.round(g(k).reduce((a,i)=>a+i.s,0)*10)/10;return{ct_complete:1,ct_version:4,ct_tempting:S.why,ct_task:S.task,ct_value_useful:S.use,ct_value_interest:S.cur,ct_value_me:S.who,ct_value_own:S.own,ct_keep:S.keep,ct_ai_helps:S.aid,ct_switches:S.flips,ct_recall_ai:n('ai'),ct_recall_self:n('me'),ct_study_sec_ai:sec('ai'),ct_study_sec_self:sec('me'),ct_check_idea:S.idea,ct_check_because:S.because,ct_check_use:S.trust,ct_try_min:S.min,ct_ask:S.ask,ct_prove:S.prove,ct_video1_sec:Math.round(S.vid?.va||0),ct_video2_sec:Math.round(S.vid?.vb||0),ct_total_sec:Object.values(S.times).reduce((a,b)=>a+b,0),ct_step_secs:JSON.stringify(S.times),ct_items:JSON.stringify(S.items.map((i,n)=>[n+1,W[i.w][1],i.k=='ai'?'given':'self',i.s,i.help,i.ok?1:0,i.said])),ct_plan:lines().map(l=>l.join(': ')).join(' | ')}};
+for(const id of['va','vb'])$(id).addEventListener('timeupdate',e=>{S.vid=S.vid||{};S.vid[id]=Math.max(S.vid[id]||0,e.target.currentTime)});
+const DRAW={learn,why:whyd,value:vald,test,result,check,plan,done,live:()=>live(S.lv||0),start(){$('open').hidden=!store()?.why}};
+$('go').onclick=()=>{const k=S.times;S=fresh();S.times=k.start?{start:k.start}:{};next()};
+$('open').onclick=()=>{Object.assign(S,store());show('done')};
+document.querySelectorAll('[data-next]').forEach(b=>b.onclick=next);
+$('save').onclick=()=>{store({why:S.why,task:S.task,use:S.use,cur:S.cur,who:S.who,own:S.own,keep:S.keep,aid:S.aid,min:S.min,ask:S.ask,prove:S.prove});next()};
+$('use').onclick=()=>{S.lv=0;show('live')};$('copy').onclick=e=>copy('My CTRL + THINK plan\n'+lines().map(l=>l.join(': ')).join('\n'),e.target);$('again').onclick=()=>{S=fresh();show('start',1)};
+$('data').onclick=e=>{const d={version:3,step_seconds:S.times,tempting:S.why||null,task:S.task||null,value:{utility:S.use||null,intrinsic:S.cur||null,attainment:S.who||null,own_words:S.own||null},value_and_ai:{keep_for_self:S.keep||null,ai_helps_with:S.aid||null,times_switched:S.flips},ai_check:{idea:S.idea||null,because:S.because||null,would_use:S.trust||null},plan:{try_minutes:S.min,ask:S.ask,prove:S.prove},items:S.items.map((i,n)=>({order:n+1,target:W[i.w][1],condition:i.k=='ai'?'given':'generated',study_seconds:i.s,letters_helped:i.help,recalled:i.ok,response:i.said}))};copy(JSON.stringify(d),e.target)};
+$('th').innerHTML=[['Word pairs and recall','Generation effect; learning takes time and effort','Students see the effect in their own memory before anyone explains it'],['What made AI tempting','Expectancy; opportunity and emotional cost; value. Peer use is kept separate, as a social norm','Names the student’s own obstacle, which becomes the “when” in their plan'],['What it’s worth, and what AI does to it','Utility, intrinsic and attainment value; adaptive versus shortcut AI use','Students name the value in a real task, compare what is left of it when AI does the work and when AI helps, then choose which part stays theirs. That choice goes into their plan and their AI prompt'],['Result and first video','Neuroscience of effortful encoding; growth mindset; effort cost','“This is hard” moves from “I can’t” to “I’m learning it”. Confidence rests on their own work'],['Catching the AI answer','AI literacy: checking accuracy; critical thinking','Students commit to an idea and a reason first, then see a confident answer misuse a real source'],['Pause, Try, Ask, Prove','Implementation intentions; instrumental versus expedient help-seeking','Turns the motive into a when-then routine that ends with an idea they can support. “It’s busywork” leaves room for useful offloading']].map(r=>'<tr>'+r.map(c=>`<td>${c}</td>`).join('')+'</tr>').join('');
+$('src').innerHTML=['Barron, K. E., & Hulleman, C. S. (2015). Expectancy-value-cost model of motivation.','Bertsch, S., et al. (2007). The generation effect: A meta-analytic review. <i>Memory & Cognition, 35</i>(2), 201–210.','Canning, E. A., & Harackiewicz, J. M. (2015). Teach it, don’t preach it. <i>Motivation Science, 1</i>(1), 47–71.','Cepeda, N. J., et al. (2006). Distributed practice in verbal recall tasks. <i>Psychological Bulletin, 132</i>(3), 354–380.','Dweck, C. S., & Yeager, D. S. (2019). Mindsets: A view from two eras. <i>Perspectives on Psychological Science, 14</i>(3), 481–496.','Flake, J. K., et al. (2015). Measuring cost: The forgotten component of expectancy-value theory. <i>Contemporary Educational Psychology, 41</i>, 232–244.','Gollwitzer, P. M., & Sheeran, P. (2006). Implementation intentions and goal achievement. <i>Advances in Experimental Social Psychology, 38</i>, 69–119.','Karabenick, S. A. (2003). Seeking help in large college classes. <i>Contemporary Educational Psychology, 28</i>(1), 37–58.','Kestin, G., et al. (2025). AI tutoring outperforms in-class active learning. <i>Scientific Reports, 15</i>, 17458.','Kirk-Johnson, A., et al. (2019). Perceiving effort as poor learning. <i>Cognitive Psychology, 115</i>, 101237.','Pashler, H., et al. (2008). Learning styles: Concepts and evidence. <i>Psychological Science in the Public Interest, 9</i>(3), 105–119.','Rosner, Z. A., et al. (2013). The generation effect: Activating broad neural circuits during memory encoding. <i>Cortex, 49</i>(7), 1901–1909.','Stadler, M., et al. (2024). Cognitive ease at a cost. <i>Computers in Human Behavior, 160</i>, 108386.'].map(s=>`<li>${s.replace(/&(?= )/g,'&amp;')}</li>`).join('')+'<li>Video narration is an AI-generated voice. The brain drawings are illustrations, not scan data.</li>';
+if(Q)new ResizeObserver(()=>tell('height',Math.ceil(document.body.getBoundingClientRect().height))).observe(document.body);
+const h=window.claude?.hot;h?.snapshot?.(()=>S);const boot=d=>{if(d&&d.items&&$(d.step))S={...fresh(),...d};show(S.step,1)};h?.ready?h.ready(boot):boot(h?.data);tell('ready');
+}
+</script></body></html>
